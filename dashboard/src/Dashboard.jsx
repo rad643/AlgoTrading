@@ -648,7 +648,8 @@ export default function Dashboard() {
 					<div className="results">
 						<h1>Backtest results</h1>
 
-						<KpiCards equities={equities}
+						<KpiCards trades={trades}
+								  equities={equities}
 								  finalEquity={finalEquity}
 								  totalNetProfit={totalNetProfit}
 								  returnPct={returnPct}

@@ -435,7 +435,7 @@ results. It calls the API at `http://localhost:8000`; the API's CORS settings al
 - Equity-curve chart of the selected run
 - Drawdown chart (% below the running peak) of the selected run
 - Performance statistics panel of the selected run
-- KPI cards: final equity and net profit with return % and an equity sparkline, total trades with wins/losses, win rate with a ring
+- KPI cards: final equity and net profit with return % and an equity sparkline, total trades with wins/losses and a bar per trade's profit or loss, win rate with a ring
 - Dark theme, right-aligned tabular numbers, profit/loss colouring
 
 With the API running:

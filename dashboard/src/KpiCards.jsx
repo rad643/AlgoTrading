@@ -23,7 +23,32 @@ function Sparkline( {equities} ) {
     )
 }
 
-function KpiCards( {equities,finalEquity,totalNetProfit,returnPct,totalTrades,winningTrades,losingTrades,winRate} ) {
+// one bar per trade: height = size of its profit or loss, green for a win, red for a loss
+function TradeBars( {trades} ) {
+
+    if (!Array.isArray(trades) || trades.length === 0) return null
+
+    const largest = Math.max(...trades.map( (trade) => Math.abs(trade.profit) )) || 1
+    const width = 100 / trades.length
+
+    return(
+        <svg className="kpi-bars" viewBox="0 0 100 30" preserveAspectRatio="none">
+            { trades.map( (trade, index) => {
+                const height = Math.max((Math.abs(trade.profit) / largest) * 30, 1.5)
+                return(
+                    <rect key={trade.id ?? index}
+                          x={index * width + width * 0.15}
+                          y={30 - height}
+                          width={width * 0.7}
+                          height={height}
+                          fill={trade.profit >= 0 ? "var(--profit)" : "var(--loss)"}/>
+                )
+            }) }
+        </svg>
+    )
+}
+
+function KpiCards( {trades,equities,finalEquity,totalNetProfit,returnPct,totalTrades,winningTrades,losingTrades,winRate} ) {
 
     const currency = (value) => value.toLocaleString("en-US", { style: "currency", currency: "USD" })
 
@@ -62,16 +87,19 @@ function KpiCards( {equities,finalEquity,totalNetProfit,returnPct,totalTrades,wi
                 <Sparkline equities={equities}/>
             </div>
 
-            <div className="kpi-card">
-                <span className="kpi-label">Total Trades</span>
-                <span className="kpi-value">
-                    { typeof totalTrades === "number" ? totalTrades : "—" }
-                </span>
-                { typeof winningTrades === "number" && typeof losingTrades === "number"
-                    ? <span className="kpi-sub">
-                          <span className="profit">{winningTrades} W</span> · <span className="loss">{losingTrades} L</span>
-                      </span>
-                    : null }
+            <div className="kpi-card kpi-card-split">
+                <div>
+                    <span className="kpi-label">Total Trades</span>
+                    <span className="kpi-value">
+                        { typeof totalTrades === "number" ? totalTrades : "—" }
+                    </span>
+                    { typeof winningTrades === "number" && typeof losingTrades === "number"
+                        ? <span className="kpi-sub">
+                              <span className="profit">{winningTrades} W</span> · <span className="loss">{losingTrades} L</span>
+                          </span>
+                        : null }
+                </div>
+                <TradeBars trades={trades}/>
             </div>
 
             <div className="kpi-card kpi-card-split">
