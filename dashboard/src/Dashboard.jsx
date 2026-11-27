@@ -7,6 +7,7 @@ import Drawdowns from "./DrawdownSeriesChart";
 import Prices from "./PriceChart";
 import BacktestParameters from "./BacktestParameters";
 import PerformanceStatistics from "./PerformanceStatistics";
+import KpiCards from "./KpiCards";
 
 export default function Dashboard() { 
 
@@ -646,6 +647,16 @@ export default function Dashboard() {
 
 					<div className="results">
 						<h1>Backtest results</h1>
+
+						<KpiCards equities={equities}
+								  finalEquity={finalEquity}
+								  totalNetProfit={totalNetProfit}
+								  returnPct={returnPct}
+								  totalTrades={totalTrades}
+								  winningTrades={winningTrades}
+								  losingTrades={losingTrades}
+								  winRate={winRate}
+						/>
 
 						<Summary summaries={summaries}
 										 fetchLogEvents={fetchLogEvents}

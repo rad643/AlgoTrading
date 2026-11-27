@@ -4,7 +4,7 @@ A Python algorithmic-trading and backtesting platform for retrieving historical 
 
 The project began as a small CSV-based backtester and has been progressively refactored into a modular application with a reusable trading engine, structured pandas outputs, Alpaca market-data integration, asynchronous database persistence, automated tests, static analysis, and continuous integration on GitHub Actions.
 
-> **Status:** active development. The standalone backtesting pipeline, Alpaca data integration, FastAPI/PostgreSQL persistence layer with Alembic schema migrations, and CI quality checks are implemented. The test suite is complete across every module, API layer included — **205 tests passing**, plus one opt-in live-data check — and CI runs it in full, offline. React dashboard is live with 3 charts and a performance statistics panel implemented, before proceeding onto deployment.
+> **Status:** active development. The standalone backtesting pipeline, Alpaca data integration, FastAPI/PostgreSQL persistence layer with Alembic schema migrations, and CI quality checks are implemented. The test suite is complete across every module, API layer included — **205 tests passing**, plus one opt-in live-data check — and CI runs it in full, offline. React dashboard is live with KPI cards, 3 charts and a performance statistics panel implemented, before proceeding onto deployment.
 
 ## Features
 
@@ -255,6 +255,7 @@ AlgoTrading/
 │       ├── EquityCurve.jsx        # Equity curve of the selected run
 │       ├── DrawdownSeriesChart.jsx # Drawdown % of the selected run
 │       ├── PerformanceStatistics.jsx # Statistics panel of the selected run
+│       ├── KpiCards.jsx           # Final equity, net profit, trades and win-rate cards
 │       └── index.css              # Dark theme, table and chart layout
 ├── data_loading/
 │   ├── compute_average.py         # Cumulative-average calculation
@@ -434,6 +435,7 @@ results. It calls the API at `http://localhost:8000`; the API's CORS settings al
 - Equity-curve chart of the selected run
 - Drawdown chart (% below the running peak) of the selected run
 - Performance statistics panel of the selected run
+- KPI cards: final equity and net profit with return % and an equity sparkline, total trades with wins/losses, win rate with a ring
 - Dark theme, right-aligned tabular numbers, profit/loss colouring
 
 With the API running:
@@ -594,7 +596,7 @@ The pipeline is passing all of these stages.
 - Pre-commit hooks
 - GitHub Actions pipeline running the full test suite
 - Alembic schema migrations
-- React dashboard — parameter panel, run summaries, log events and trades per run, prices, equities and drawdowns charts, performance statistics panel
+- React dashboard — parameter panel, run summaries, log events and trades per run, prices, equities and drawdowns charts, performance statistics panel, KPI cards
 
 ### Current work
 

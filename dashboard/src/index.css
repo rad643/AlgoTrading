@@ -320,3 +320,78 @@ tbody tr:hover {
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
+
+/* KPI cards: row of four at the top of the results column */
+.kpi-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 8px 0 4px;
+}
+
+.kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+/* value block on the left, sparkline or ring on the right */
+.kpi-card-split {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* the text keeps its natural width; the sparkline only takes what is left over */
+.kpi-card-split > div:first-child {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.kpi-sparkline {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 96px;
+  height: 36px;
+}
+
+.kpi-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.kpi-value {
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* win-rate ring: filled share of the circle = --pct, hollowed out by the inner mask */
+.kpi-ring {
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: conic-gradient(var(--profit) calc(var(--pct) * 1%), var(--border) 0);
+  -webkit-mask: radial-gradient(circle, transparent 15px, #000 16px);
+  mask: radial-gradient(circle, transparent 15px, #000 16px);
+}
+
+@media (max-width: 1100px) {
+  .kpi-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
