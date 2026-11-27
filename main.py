@@ -147,11 +147,18 @@ class ExecutionState:
     backtest_run_number = 0  # class variable (no type annotation)-> shared accross all ExecutionState instances
 
     def __post_init__(self):
+        """Remembers the starting cash and position-size fraction so reset() can restore them,
+        and starts equity at the starting cash.
+        """
         self.startingCashValue = self.cashValue
         self.startingPositionSizing = self.positionSizing
         self.equity = self.cashValue
 
     def reset(self):
+        """Puts the state back to a fresh run: empties the collected lists, restores the starting
+        cash, recomputes the position size from it, and zeroes every position, price, profit and
+        counter field.
+        """
         self.list_dictionaries_event_logs = []
         self.list_dictionaries_completed_trades = []
         self.list_dictionaries_prices = []
@@ -932,6 +939,15 @@ class TradingEngine:
     def run_days_one_and_two(
         state: ExecutionState, day: int, my_date: date, closingPrice: float
     ) -> None:
+        """Handles the two warm-up days, which have no running average yet: no trading,
+        just the day's equity and price row.
+
+        Args:
+            state (ExecutionState): the state object which represents either Trend or Mean Reversion strategy
+            day (int): which day of the backtest this is (1 or 2)
+            my_date (date): the calendar date for that day
+            closingPrice (float): that day's closing price
+        """
 
         state.listStoreEquityValues.append(state.equity)
 

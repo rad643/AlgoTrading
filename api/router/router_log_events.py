@@ -7,6 +7,7 @@ router_log_events = APIRouter(tags=["log_events"])
 
 @router_log_events.get("/log_event_id/{id}")
 async def get_log_event_id(id: int, log_events_service: LogEventsServiceDep):
+    """Returns one log event by database id; 404 if it does not exist."""
 
     log_event = await log_events_service.read_id(id)
     if log_event:
@@ -21,6 +22,7 @@ async def get_log_event_id(id: int, log_events_service: LogEventsServiceDep):
 async def get_log_events_run_number(
     backtest_run_number: int, log_events_service: LogEventsServiceDep
 ):
+    """Returns the log events of one run; 404 if the run has none."""
 
     log_events = await log_events_service.read_run_number(backtest_run_number)
     if log_events:
@@ -33,6 +35,7 @@ async def get_log_events_run_number(
 
 @router_log_events.delete("/log_event_id/{id}")
 async def delete_log_event(id: int, log_events_service: LogEventsServiceDep):
+    """Deletes one log event by database id; 404 if it does not exist."""
 
     log_event = await log_events_service.delete_id(id)
     if log_event:
@@ -47,6 +50,7 @@ async def delete_log_event(id: int, log_events_service: LogEventsServiceDep):
 async def delete_log_events(
     backtest_run_number: int, log_events_service: LogEventsServiceDep
 ):
+    """Deletes the log events of one run; 404 if the run has none."""
 
     log_events = await log_events_service.delete_run_number(backtest_run_number)
     if log_events:

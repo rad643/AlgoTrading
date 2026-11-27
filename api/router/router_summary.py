@@ -7,6 +7,7 @@ router_summary = APIRouter(tags=["summary"])
 
 @router_summary.get("/summary")
 async def summary(summary_service: SummaryServiceDep):
+    """Returns every run summary; 404 if there are none."""
 
     summary = await summary_service.read_all()
     if summary:
@@ -19,6 +20,7 @@ async def summary(summary_service: SummaryServiceDep):
 
 @router_summary.get("/summary/{id}")
 async def get_summary(id: int, summary_service: SummaryServiceDep):
+    """Returns one run summary by id; 404 if it does not exist."""
 
     summary = await summary_service.read(id)
     if summary:
@@ -31,6 +33,7 @@ async def get_summary(id: int, summary_service: SummaryServiceDep):
 
 @router_summary.delete("/summary/{id}")
 async def delete_summary(id: int, summary_service: SummaryServiceDep):
+    """Deletes one run summary by id; 404 if it does not exist."""
 
     summary = await summary_service.delete(id)
     if summary:

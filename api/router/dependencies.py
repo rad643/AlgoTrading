@@ -16,6 +16,7 @@ SessionDep = Annotated[AsyncSession, Depends(get_session)]
 
 
 def get_summary_service(session: SessionDep):
+    """Builds a SummaryService on the request's session."""
     return SummaryService(session)
 
 
@@ -23,6 +24,7 @@ SummaryServiceDep = Annotated[SummaryService, Depends(get_summary_service)]
 
 
 def get_log_events_service(session: SessionDep):
+    """Builds a LogEventsService on the request's session."""
     return LogEventsService(session)
 
 
@@ -30,6 +32,7 @@ LogEventsServiceDep = Annotated[LogEventsService, Depends(get_log_events_service
 
 
 def get_trades_service(session: SessionDep):
+    """Builds a TradesService on the request's session."""
     return TradesService(session)
 
 
@@ -37,6 +40,7 @@ TradesServiceDep = Annotated[TradesService, Depends(get_trades_service)]
 
 
 def get_equities_service(session: SessionDep):
+    """Builds an EquitiesService on the request's session."""
     return EquitiesService(session)
 
 
@@ -44,6 +48,7 @@ EquitiesServiceDep = Annotated[EquitiesService, Depends(get_equities_service)]
 
 
 def get_drawdowns_service(session: SessionDep):
+    """Builds a DrawdownsService on the request's session."""
     return DrawdownsService(session)
 
 
@@ -51,6 +56,7 @@ DrawdownsServiceDep = Annotated[DrawdownsService, Depends(get_drawdowns_service)
 
 
 def get_prices_service(session: SessionDep):
+    """Builds a PricesService on the request's session."""
     return PricesService(session)
 
 
@@ -58,6 +64,7 @@ PricesServiceDep = Annotated[PricesService, Depends(get_prices_service)]
 
 
 def get_statistics_service(session: SessionDep):
+    """Builds a StatisticsService on the request's session."""
     return StatisticsService(session)
 
 

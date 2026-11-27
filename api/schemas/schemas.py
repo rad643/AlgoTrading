@@ -4,6 +4,10 @@ from typing_extensions import Self
 
 
 class BacktestConfig(BaseModel):
+    """Request body for /run_backtest: the ExecutionState fields plus the Alpaca fetch window
+    (timeframe, start, end, limit), which the route excludes before building the state.
+    """
+
     trendMethod: bool = Field(default=False)
     symbol: str
     cashValue: float
@@ -18,6 +22,10 @@ class BacktestConfig(BaseModel):
 
     @model_validator(mode="after")
     def check_time_window(self) -> Self:
+        """Rejects a window whose start date comes after its end date (a 422).
+
+        Comparing the strings is only correct because both are YYYY-MM-DD.
+        """
         if self.start > self.end:
             raise ValueError("Start date must come before end")
         return self

@@ -13,10 +13,12 @@ async_session = async_sessionmaker(
 
 # no longer called: kept for reference only, the schema is now managed by Alembic (migrations/)
 async def create_database():
+    """Creates every table on the metadata. Unused: Alembic owns the schema now."""
     async with async_engine.begin() as conn:
         await conn.run_sync(SQLModel.metadata.create_all)
 
 
 async def get_session():
+    """FastAPI dependency: yields one async session per request and closes it afterwards."""
     async with async_session() as session:
         yield session

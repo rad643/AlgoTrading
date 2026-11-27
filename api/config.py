@@ -2,6 +2,8 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+    """PostgreSQL connection settings, read from api/.env or the environment."""
+
     POSTGRES_USER: str
     POSTGRES_PASSWORD: str
     POSTGRES_SERVER: str
@@ -14,6 +16,7 @@ class Settings(BaseSettings):
 
     @property
     def url(self):
+        """Async SQLAlchemy connection URL built from the five POSTGRES_* settings."""
         return f"postgresql+asyncpg://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@{self.POSTGRES_SERVER}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
 
 

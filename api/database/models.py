@@ -4,6 +4,8 @@ from sqlmodel import Field, Relationship, SQLModel
 
 
 class LogEvent(SQLModel, table=True):
+    """One execution or lifecycle event of a run (BUY_EXECUTED, SELL_EXECUTED, TRADE_CLOSED, ...)."""
+
     __tablename__ = "log_events"
     id: int | None = Field(default=None, primary_key=True)
     run_number: int = Field(foreign_key="summary.id")
@@ -23,6 +25,8 @@ class LogEvent(SQLModel, table=True):
 
 
 class Summary(SQLModel, table=True):
+    """One row per backtest run; its id is the run's identity, referenced by every child table."""
+
     __tablename__ = "summary"
     id: int | None = Field(default=None, primary_key=True)
     ticker: str
@@ -38,6 +42,8 @@ class Summary(SQLModel, table=True):
 
 
 class Trade(SQLModel, table=True):
+    """One completed trade (entry to exit), with its profit, commission and slippage cost."""
+
     __tablename__ = "trades"
     id: int | None = Field(default=None, primary_key=True)
     run_number: int = Field(foreign_key="summary.id")
@@ -57,6 +63,8 @@ class Trade(SQLModel, table=True):
 
 
 class Equities(SQLModel, table=True):
+    """The run's marked-to-market equity, one row per day."""
+
     __tablename__ = "equities"
     id: int | None = Field(default=None, primary_key=True)
     day: int
@@ -69,6 +77,8 @@ class Equities(SQLModel, table=True):
 
 
 class Drawdowns(SQLModel, table=True):
+    """The run's drawdown from the running equity peak, one row per day."""
+
     __tablename__ = "drawdowns"
     id: int | None = Field(default=None, primary_key=True)
     day: int
@@ -84,6 +94,8 @@ class Drawdowns(SQLModel, table=True):
 
 
 class Prices(SQLModel, table=True):
+    """The run's closing price and running average, one row per day."""
+
     __tablename__ = "prices"
     id: int | None = Field(default=None, primary_key=True)
     day: int

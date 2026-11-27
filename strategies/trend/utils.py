@@ -139,6 +139,12 @@ def hold(cashValue, positionTrend, closingPrice, verbose_run, day, date, average
 
 
 def validation(pending_action, cashValue):
+    """Checks the inputs of a trading day before it is processed.
+
+    Raises:
+        TypeError: pending_action is not a string, or cashValue is not an int or float
+        ValueError: pending_action is not "BUY", "SELL", "HOLD" or "", or cashValue is 0 or negative
+    """
     # pending_action needs to be a string and in {"BUY", "SELL", "HOLD", ""}
     if not isinstance(pending_action, str):
         raise TypeError

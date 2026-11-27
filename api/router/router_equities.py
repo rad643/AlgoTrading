@@ -7,6 +7,7 @@ router_equities = APIRouter(tags=["equities"])
 
 @router_equities.get("/equity_id/{id}")
 async def get_equity_id(id: int, equities_service: EquitiesServiceDep):
+    """Returns one equity row by database id; 404 if it does not exist."""
 
     equity = await equities_service.read_id(id)
     if equity:
@@ -21,6 +22,7 @@ async def get_equity_id(id: int, equities_service: EquitiesServiceDep):
 async def get_equities_backtest_run_number(
     backtest_run_number: int, equities_service: EquitiesServiceDep
 ):
+    """Returns the equity curve of one run; 404 if the run has none."""
 
     equities = await equities_service.read_run_number(backtest_run_number)
     if equities:
@@ -33,6 +35,7 @@ async def get_equities_backtest_run_number(
 
 @router_equities.delete("/equity_id/{id}")
 async def delete_equity(id: int, equities_service: EquitiesServiceDep):
+    """Deletes one equity row by database id; 404 if it does not exist."""
 
     equity = await equities_service.delete_id(id)
     if equity:
@@ -47,6 +50,7 @@ async def delete_equity(id: int, equities_service: EquitiesServiceDep):
 async def delete_equities(
     backtest_run_number: int, equities_service: EquitiesServiceDep
 ):
+    """Deletes the equity curve of one run; 404 if the run has none."""
 
     equities = await equities_service.delete_run_number(backtest_run_number)
     if equities:

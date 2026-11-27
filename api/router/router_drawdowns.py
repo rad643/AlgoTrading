@@ -7,6 +7,7 @@ router_drawdowns = APIRouter(tags=["drawdowns"])
 
 @router_drawdowns.get("/drawdown_id/{id}")
 async def get_drawdown_id(id: int, drawdowns_service: DrawdownsServiceDep):
+    """Returns one drawdown row by database id; 404 if it does not exist."""
 
     drawdown = await drawdowns_service.read_id(id)
     if drawdown:
@@ -21,6 +22,7 @@ async def get_drawdown_id(id: int, drawdowns_service: DrawdownsServiceDep):
 async def get_drawdowns_backtest_run_number(
     backtest_run_number: int, drawdowns_service: DrawdownsServiceDep
 ):
+    """Returns the drawdown series of one run; 404 if the run has none."""
 
     drawdowns = await drawdowns_service.read_run_number(backtest_run_number)
     if drawdowns:
@@ -33,6 +35,7 @@ async def get_drawdowns_backtest_run_number(
 
 @router_drawdowns.delete("/drawdown_id/{id}")
 async def delete_drawdown(id: int, drawdowns_service: DrawdownsServiceDep):
+    """Deletes one drawdown row by database id; 404 if it does not exist."""
 
     drawdown = await drawdowns_service.delete_id(id)
     if drawdown:
@@ -47,6 +50,7 @@ async def delete_drawdown(id: int, drawdowns_service: DrawdownsServiceDep):
 async def delete_drawdowns(
     backtest_run_number: int, drawdowns_service: DrawdownsServiceDep
 ):
+    """Deletes the drawdown series of one run; 404 if the run has none."""
 
     drawdowns = await drawdowns_service.delete_run_number(backtest_run_number)
     if drawdowns:
