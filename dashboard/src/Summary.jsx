@@ -2,10 +2,7 @@ import { useState } from "react";
 
 
 
-function Summary ( {summaries, fetchLogEvents, fetchTrades, fetchEquities, fetchDrawdowns, fetchPrices,
-	fetchFinalEquity, fetchTotalNetProfit, fetchReturnPct, fetchSharpeRatio, fetchAnnualizedPct,fetchMdd,fetchCalmarRatio,
-	fetchTotalTrades, fetchWinningTrades, fetchLosingTrades, fetchWinRate, fetchProfitFactor, fetchExpectancy, fetchAverageWin, fetchAverageLoss, fetchPayoffRatio, fetchStartingCash, fetchTotalCommission, fetchTotalSlippageCost
-} ) {
+function Summary ( {summaries, onSelectRun} ) {
 
 		const [selectedTicker,setTicker]=useState("");
 
@@ -30,30 +27,7 @@ function Summary ( {summaries, fetchLogEvents, fetchTrades, fetchEquities, fetch
 					/>
 
 					<Table filteredItems={filteredItems}
-						   fetchLogEvents={fetchLogEvents}
-						   fetchTrades={fetchTrades}
-						   fetchEquities={fetchEquities}
-						   fetchDrawdowns={fetchDrawdowns}
-					   fetchPrices={fetchPrices}
-					   fetchFinalEquity={fetchFinalEquity}
-					   fetchTotalNetProfit={fetchTotalNetProfit}
-					   fetchReturnPct={fetchReturnPct}
-					   fetchSharpeRatio={fetchSharpeRatio}
-					   fetchAnnualizedPct={fetchAnnualizedPct}
-					   fetchMdd={fetchMdd}
-					   fetchCalmarRatio={fetchCalmarRatio}
-					   fetchTotalTrades={fetchTotalTrades}
-					   fetchWinningTrades={fetchWinningTrades}
-					   fetchLosingTrades={fetchLosingTrades}
-					   fetchWinRate={fetchWinRate}
-					   fetchProfitFactor={fetchProfitFactor}
-					   fetchExpectancy={fetchExpectancy}
-					   fetchAverageWin={fetchAverageWin}
-					   fetchAverageLoss={fetchAverageLoss}
-					   fetchPayoffRatio={fetchPayoffRatio}
-					   fetchStartingCash={fetchStartingCash}
-					   fetchTotalCommission={fetchTotalCommission}
-					   fetchTotalSlippageCost={fetchTotalSlippageCost}
+						   onSelectRun={onSelectRun}
 					/>
 
 				</div>
@@ -66,10 +40,7 @@ function Summary ( {summaries, fetchLogEvents, fetchTrades, fetchEquities, fetch
 
 
 
-function Table( {filteredItems, fetchLogEvents, fetchTrades, fetchEquities, fetchDrawdowns, fetchPrices, 
-	fetchFinalEquity, fetchTotalNetProfit,fetchReturnPct, fetchSharpeRatio, fetchAnnualizedPct,fetchMdd,fetchCalmarRatio,
-	fetchTotalTrades, fetchWinningTrades, fetchLosingTrades, fetchWinRate, fetchProfitFactor, fetchExpectancy, fetchAverageWin, fetchAverageLoss, fetchPayoffRatio, fetchStartingCash, fetchTotalCommission, fetchTotalSlippageCost
-} ){
+function Table( {filteredItems, onSelectRun} ){
 
 	return(
 		<div>
@@ -98,32 +69,7 @@ function Table( {filteredItems, fetchLogEvents, fetchTrades, fetchEquities, fetc
 						filteredItems.map( (summaryRow, indexRow) => {
 							return (
 								<tr key={summaryRow.id}
-										onClick={ () => {
-											fetchLogEvents(summaryRow, indexRow);
-											fetchTrades(summaryRow, indexRow);
-											fetchEquities(summaryRow);
-											fetchDrawdowns(summaryRow);
-											fetchPrices(summaryRow);
-											fetchFinalEquity(summaryRow);
-											fetchTotalNetProfit(summaryRow);
-											fetchReturnPct(summaryRow)
-											fetchSharpeRatio(summaryRow)
-											fetchAnnualizedPct(summaryRow)
-											fetchMdd(summaryRow)
-											fetchCalmarRatio(summaryRow)
-											fetchTotalTrades(summaryRow)
-											fetchWinningTrades(summaryRow)
-											fetchLosingTrades(summaryRow)
-											fetchWinRate(summaryRow)
-											fetchProfitFactor(summaryRow)
-											fetchExpectancy(summaryRow)
-											fetchAverageWin(summaryRow)
-											fetchAverageLoss(summaryRow)
-											fetchPayoffRatio(summaryRow)
-											fetchStartingCash(summaryRow)
-											fetchTotalCommission(summaryRow)
-											fetchTotalSlippageCost(summaryRow)
-										} }
+										onClick={ () => onSelectRun(summaryRow, indexRow) }
 								>
 
 									<td>{indexRow+1}</td>

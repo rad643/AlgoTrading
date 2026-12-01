@@ -593,6 +593,36 @@ export default function Dashboard() {
 
 		};
 
+		// a click on a Summary row loads everything shown for that run
+		function selectRun(summaryRow, indexRow) {
+
+			fetchLogEvents(summaryRow, indexRow)
+			fetchTrades(summaryRow, indexRow)
+			fetchEquities(summaryRow)
+			fetchDrawdowns(summaryRow)
+			fetchPrices(summaryRow)
+			fetchFinalEquity(summaryRow)
+			fetchTotalNetProfit(summaryRow)
+			fetchReturnPct(summaryRow)
+			fetchSharpeRatio(summaryRow)
+			fetchAnnualizedPct(summaryRow)
+			fetchMdd(summaryRow)
+			fetchCalmarRatio(summaryRow)
+			fetchTotalTrades(summaryRow)
+			fetchWinningTrades(summaryRow)
+			fetchLosingTrades(summaryRow)
+			fetchWinRate(summaryRow)
+			fetchProfitFactor(summaryRow)
+			fetchExpectancy(summaryRow)
+			fetchAverageWin(summaryRow)
+			fetchAverageLoss(summaryRow)
+			fetchPayoffRatio(summaryRow)
+			fetchStartingCash(summaryRow)
+			fetchTotalCommission(summaryRow)
+			fetchTotalSlippageCost(summaryRow)
+
+		};
+
 		useEffect( () => { fetchSummaries() } , [] );
 
 		function clearSummaryRows() { 
@@ -660,30 +690,7 @@ export default function Dashboard() {
 						/>
 
 						<Summary summaries={summaries}
-										 fetchLogEvents={fetchLogEvents}
-										 fetchTrades={fetchTrades}
-										 fetchEquities={fetchEquities}
-										 fetchDrawdowns={fetchDrawdowns}
-										 fetchPrices={fetchPrices}
-										 fetchFinalEquity={fetchFinalEquity}
-										 fetchTotalNetProfit={fetchTotalNetProfit}
-										 fetchReturnPct={fetchReturnPct}
-										 fetchSharpeRatio={fetchSharpeRatio}
-										 fetchAnnualizedPct={fetchAnnualizedPct}
-										 fetchMdd={fetchMdd}
-										 fetchCalmarRatio={fetchCalmarRatio}
-										 fetchTotalTrades={fetchTotalTrades}
-										 fetchWinningTrades={fetchWinningTrades}
-										 fetchLosingTrades={fetchLosingTrades}
-										 fetchWinRate={fetchWinRate}
-										 fetchProfitFactor={fetchProfitFactor}
-										 fetchExpectancy={fetchExpectancy}
-										 fetchAverageWin={fetchAverageWin}
-										 fetchAverageLoss={fetchAverageLoss}
-										 fetchPayoffRatio={fetchPayoffRatio}
-										 fetchStartingCash={fetchStartingCash}
-										 fetchTotalCommission={fetchTotalCommission}
-										 fetchTotalSlippageCost={fetchTotalSlippageCost}
+										 onSelectRun={selectRun}
 						/>
 						<Prices prices={prices}
 										trades={trades}
