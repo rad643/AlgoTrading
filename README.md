@@ -62,13 +62,6 @@ tests/          pytest suite, golden master included
 main.py         trading engine and standalone experiment runner
 ```
 
-## Roadmap
-
-- Dockerised API and deployment
-- Broader CI/CD workflow
-- Live Alpaca websocket data and paper trading
-- More strategies and tickers
-
 ## Disclaimer
 
 This project is for educational and software-development purposes only. It does not provide financial advice, and simulated backtest results should not be interpreted as evidence of future trading performance.
