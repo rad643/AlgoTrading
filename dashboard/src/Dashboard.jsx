@@ -8,6 +8,7 @@ import Prices from "./PriceChart";
 import BacktestParameters from "./BacktestParameters";
 import PerformanceStatistics from "./PerformanceStatistics";
 import KpiCards from "./KpiCards";
+import { API_URL } from "./config";
 
 export default function Dashboard() { 
 
@@ -43,7 +44,7 @@ export default function Dashboard() {
 
     async function fetchSummaries() {
 
-			const url = `http://localhost:8000/summary`
+			const summaryUrl = `${API_URL}/summary`
 
 			try{
 
@@ -65,7 +66,7 @@ export default function Dashboard() {
 
 		async function fetchLogEvents(summaryRow, indexRow) {
 
-			const url = `http://localhost:8000/log_events_backtest_run_number/${summaryRow.id}`
+			const url = `${API_URL}/log_events_backtest_run_number/${summaryRow.id}`
 
 			try{
 
@@ -88,7 +89,7 @@ export default function Dashboard() {
 
 		async function fetchTrades(summaryRow, indexRow) {
 
-			const url = `http://localhost:8000/trades_backtest_run_number/${summaryRow.id}`
+			const url = `${API_URL}/trades_backtest_run_number/${summaryRow.id}`
 
 			try{
 
@@ -111,7 +112,7 @@ export default function Dashboard() {
 
 		async function fetchEquities(summaryRow) {
 
-			const url = `http://localhost:8000/equities_backtest_run_number/${summaryRow.id}`
+			const url = `${API_URL}/equities_backtest_run_number/${summaryRow.id}`
 
 			try{
 
@@ -133,7 +134,7 @@ export default function Dashboard() {
 
 		async function fetchDrawdowns(summaryRow) {
 
-			const url = `http://localhost:8000/drawdowns_backtest_run_number/${summaryRow.id}`
+			const url = `${API_URL}/drawdowns_backtest_run_number/${summaryRow.id}`
 
 			try{
 
@@ -155,7 +156,7 @@ export default function Dashboard() {
 
 		async function fetchPrices(summaryRow) {
 
-			const url = `http://localhost:8000/prices_backtest_run_number/${summaryRow.id}`
+			const url = `${API_URL}/prices_backtest_run_number/${summaryRow.id}`
 
 			try{
 
@@ -177,7 +178,7 @@ export default function Dashboard() {
 
 		async function fetchFinalEquity(summaryRow) {
 
-			const url = `http://localhost:8000/final_equity/${summaryRow.id}`
+			const url = `${API_URL}/final_equity/${summaryRow.id}`
 
 			try{
 
@@ -199,7 +200,7 @@ export default function Dashboard() {
 
 		async function fetchTotalNetProfit(summaryRow) {
 
-			const url = `http://localhost:8000/total_net_profit/${summaryRow.id}`
+			const url = `${API_URL}/total_net_profit/${summaryRow.id}`
 
 			try{
 
@@ -221,7 +222,7 @@ export default function Dashboard() {
 
 		async function fetchReturnPct(summaryRow) {
 
-			const url = `http://localhost:8000/return_pct/${summaryRow.id}`
+			const url = `${API_URL}/return_pct/${summaryRow.id}`
 
 			try{
 
@@ -243,7 +244,7 @@ export default function Dashboard() {
 		
 		async function fetchSharpeRatio(summaryRow) {
 
-			const url = `http://localhost:8000/sharpe_ratio/${summaryRow.id}`
+			const url = `${API_URL}/sharpe_ratio/${summaryRow.id}`
 
 			try{
 
@@ -265,7 +266,7 @@ export default function Dashboard() {
 
 		async function fetchAnnualizedPct(summaryRow) {
 
-			const url = `http://localhost:8000/annualized_pct/${summaryRow.id}`
+			const url = `${API_URL}/annualized_pct/${summaryRow.id}`
 
 			try{
 
@@ -287,7 +288,7 @@ export default function Dashboard() {
 
 		async function fetchMdd(summaryRow) {
 
-			const url = `http://localhost:8000/maximum_drawdown/${summaryRow.id}`
+			const url = `${API_URL}/maximum_drawdown/${summaryRow.id}`
 
 			try{
 
@@ -309,7 +310,7 @@ export default function Dashboard() {
 
 		async function fetchCalmarRatio(summaryRow) {
 
-			const url = `http://localhost:8000/calmar_ratio/${summaryRow.id}`
+			const url = `${API_URL}/calmar_ratio/${summaryRow.id}`
 
 			try{
 
@@ -331,7 +332,7 @@ export default function Dashboard() {
 
 		async function fetchTotalTrades(summaryRow) {
 
-			const url = `http://localhost:8000/total_trades/${summaryRow.id}`
+			const url = `${API_URL}/total_trades/${summaryRow.id}`
 
 			try{
 
@@ -353,7 +354,7 @@ export default function Dashboard() {
 
 		async function fetchWinningTrades(summaryRow) {
 
-			const url = `http://localhost:8000/winning_trades/${summaryRow.id}`
+			const url = `${API_URL}/winning_trades/${summaryRow.id}`
 
 			try{
 
@@ -375,7 +376,7 @@ export default function Dashboard() {
 
 		async function fetchLosingTrades(summaryRow) {
 
-			const url = `http://localhost:8000/losing_trades/${summaryRow.id}`
+			const url = `${API_URL}/losing_trades/${summaryRow.id}`
 
 			try{
 
@@ -397,7 +398,7 @@ export default function Dashboard() {
 
 		async function fetchWinRate(summaryRow) {
 
-			const url = `http://localhost:8000/win_rate/${summaryRow.id}`
+			const url = `${API_URL}/win_rate/${summaryRow.id}`
 
 			try{
 
@@ -419,7 +420,7 @@ export default function Dashboard() {
 
 		async function fetchProfitFactor(summaryRow) {
 
-			const url = `http://localhost:8000/profit_factor/${summaryRow.id}`
+			const url = `${API_URL}/profit_factor/${summaryRow.id}`
 
 			try{
 
@@ -441,7 +442,7 @@ export default function Dashboard() {
 
 		async function fetchExpectancy(summaryRow) {
 
-			const url = `http://localhost:8000/expectancy/${summaryRow.id}`
+			const url = `${API_URL}/expectancy/${summaryRow.id}`
 
 			try{
 
@@ -463,7 +464,7 @@ export default function Dashboard() {
 
 		async function fetchAverageWin(summaryRow) {
 
-			const url = `http://localhost:8000/average_win/${summaryRow.id}`
+			const url = `${API_URL}/average_win/${summaryRow.id}`
 
 			try{
 
@@ -485,7 +486,7 @@ export default function Dashboard() {
 
 		async function fetchAverageLoss(summaryRow) {
 
-			const url = `http://localhost:8000/average_loss/${summaryRow.id}`
+			const url = `${API_URL}/average_loss/${summaryRow.id}`
 
 			try{
 
@@ -507,7 +508,7 @@ export default function Dashboard() {
 
 		async function fetchPayoffRatio(summaryRow) {
 
-			const url = `http://localhost:8000/payoff_ratio/${summaryRow.id}`
+			const url = `${API_URL}/payoff_ratio/${summaryRow.id}`
 
 			try{
 
@@ -529,7 +530,7 @@ export default function Dashboard() {
 
 		async function fetchStartingCash(summaryRow) {
 
-			const url = `http://localhost:8000/starting_cash/${summaryRow.id}`
+			const url = `${API_URL}/starting_cash/${summaryRow.id}`
 
 			try{
 
@@ -551,7 +552,7 @@ export default function Dashboard() {
 
 		async function fetchTotalCommission(summaryRow) {
 
-			const url = `http://localhost:8000/total_commission/${summaryRow.id}`
+			const url = `${API_URL}/total_commission/${summaryRow.id}`
 
 			try{
 
@@ -573,7 +574,7 @@ export default function Dashboard() {
 
 		async function fetchTotalSlippageCost(summaryRow) {
 
-			const url = `http://localhost:8000/total_slippage_cost/${summaryRow.id}`
+			const url = `${API_URL}/total_slippage_cost/${summaryRow.id}`
 
 			try{
 

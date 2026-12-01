@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { API_URL } from "./config"
 
 function BacktestParameters( {clearSummaryRows, addRun} ){
 
@@ -309,7 +310,7 @@ function Button( {clearSummaryRows, addRun , strategy, asset, cash, timeframe, s
 
 	async function onButtonClick() {
 
-		const url= "http://localhost:8000/run_backtest"
+		const url= `${API_URL}/run_backtest`
 
 		try {
 

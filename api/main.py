@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from api.config import settings
 from api.router.router_backtest import router_backtest
 from api.router.router_drawdowns import router_drawdowns
 from api.router.router_equities import router_equities
@@ -12,11 +13,9 @@ from api.router.router_trades import router_trades
 
 app = FastAPI()
 
-origins = ["http://localhost:5173"]
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
+    allow_origins=settings.CORS_ORIGINS,
     allow_methods=["*"],
 )
 

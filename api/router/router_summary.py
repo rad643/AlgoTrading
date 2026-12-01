@@ -7,15 +7,10 @@ router_summary = APIRouter(tags=["summary"])
 
 @router_summary.get("/summary")
 async def summary(summary_service: SummaryServiceDep):
-    """Returns every run summary; 404 if there are none."""
+    """Returns every run summary; empty list if there are none."""
 
     summary = await summary_service.read_all()
-    if summary:
-        return summary
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail="The selected summary does not exist",
-    )
+    return summary
 
 
 @router_summary.get("/summary/{id}")
