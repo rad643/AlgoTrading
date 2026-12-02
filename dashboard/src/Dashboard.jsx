@@ -48,7 +48,7 @@ export default function Dashboard() {
 
 			try{
 
-				const response = await fetch(url);
+				const response = await fetch(summaryUrl);
 				if(response.status >= 400){
 					throw new Error(`Response status: ${response.status}`);
 				}
