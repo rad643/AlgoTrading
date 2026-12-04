@@ -1,5 +1,8 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from api.config import settings
 from api.router.router_backtest import router_backtest
@@ -28,3 +31,9 @@ app.include_router(router_equities)
 app.include_router(router_drawdowns)
 app.include_router(router_prices)
 app.include_router(router_statistics)
+
+# dist/ only exists in the Docker container, not on the local machine or in the CI
+# contains all the static html, css, js files to build the dashboard in the browser
+# FastAPI sends dist/index.html when the browser asks the app for "/" (html=True)
+if os.path.isdir("dist"):
+    app.mount(path="/", app=StaticFiles(directory="dist", html=True), name="dashboard")
