@@ -40,6 +40,20 @@ uvicorn api.main:app --reload                 # API, docs at http://127.0.0.1:80
 cd dashboard && npm install && npm run dev    # dashboard at http://127.0.0.1:5173
 ```
 
+## Run with Docker
+
+The image is on Docker Hub as [`rad643/backtester-app`](https://hub.docker.com/r/rad643/backtester-app).
+
+```bash
+git clone https://github.com/rad643/AlgoTrading.git
+cd AlgoTrading
+cp .env.example .env            # add your Alpaca API keys
+cp api/.env.example api/.env    # choose a Postgres user, password and database name
+docker compose up -d
+```
+
+Open http://localhost:8000 for the dashboard and http://localhost:8000/docs for the API. Compose downloads the image, starts Postgres and creates the tables.
+
 ## Tests
 
 ```bash
