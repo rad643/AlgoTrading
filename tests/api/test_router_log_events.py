@@ -94,10 +94,10 @@ def test_read_log_event_backtest_run_number(dependency_overrides):
     ]
 
 
-def test_read_log_event_bad_backtest_run_number(dependency_overrides):
+def test_read_log_event_empty_backtest_run_number(dependency_overrides):
     response = client.get("/log_events_backtest_run_number/2")
-    assert response.status_code == 404
-    assert response.json() == {"detail": "Backtest run number 2 doesn't exist"}
+    assert response.status_code == 200
+    assert response.json() == []
 
 
 def test_delete_log_event_id(dependency_overrides):
@@ -120,7 +120,7 @@ def test_delete_log_event_backtest_run_number(dependency_overrides):
     }
 
 
-def test_delete_log_event_bad_backtest_run_number(dependency_overrides):
+def test_delete_log_event_empty_backtest_run_number(dependency_overrides):
     response = client.delete("/log_events_backtest_run_number/2")
-    assert response.status_code == 404
-    assert response.json() == {"detail": "Backtest run number 2 doesn't exist"}
+    assert response.status_code == 200
+    assert "message" in response.json()

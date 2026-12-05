@@ -7,10 +7,10 @@ router_statistics = APIRouter(tags=["statistics"])
 
 @router_statistics.get("/final_equity/{id}")
 async def get_final_equity_id(id: int, statistics_service: StatisticsServiceDep):
-    """Returns the run's final equity; 404 if the run does not exist or the value is 0."""
+    """Returns the run's final equity; 404 if the run does not exist."""
 
     final_equity = await statistics_service.final_equity(id)
-    if final_equity:
+    if final_equity is not None:
         return final_equity
     raise HTTPException(
         status_code=status.HTTP_404_NOT_FOUND,
@@ -20,119 +20,110 @@ async def get_final_equity_id(id: int, statistics_service: StatisticsServiceDep)
 
 @router_statistics.get("/total_net_profit/{id}")
 async def get_total_net_profit_id(id: int, statistics_service: StatisticsServiceDep):
-    """Returns the run's total net profit; 404 if the run does not exist or the value is 0."""
+    """Returns the run's total net profit (0 or null are valid values); 404 if the run does not exist."""
 
-    total_net_profit = await statistics_service.total_net_profit(id)
-    if total_net_profit:
-        return total_net_profit
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Given id number {id} doesn't exist",
-    )
+    if await statistics_service.final_equity(id) is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Given id number {id} doesn't exist",
+        )
+    return await statistics_service.total_net_profit(id)
 
 
 @router_statistics.get("/return_pct/{id}")
 async def get_return_pct_id(id: int, statistics_service: StatisticsServiceDep):
-    """Returns the run's return %; 404 if the run does not exist or the value is 0."""
+    """Returns the run's return % (0 or null are valid values); 404 if the run does not exist."""
 
-    return_pct = await statistics_service.return_pct(id)
-    if return_pct:
-        return return_pct
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Given id number {id} doesn't exist",
-    )
+    if await statistics_service.final_equity(id) is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Given id number {id} doesn't exist",
+        )
+    return await statistics_service.return_pct(id)
 
 
 @router_statistics.get("/sharpe_ratio/{id}")
 async def get_sharpe_ratio_id(id: int, statistics_service: StatisticsServiceDep):
-    """Returns the run's Sharpe ratio; 404 if the run does not exist or the value is 0."""
+    """Returns the run's Sharpe ratio (0 or null are valid values); 404 if the run does not exist."""
 
-    sharpe_ratio = await statistics_service.sharpe_ratio(id)
-    if sharpe_ratio:
-        return sharpe_ratio
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Given id number {id} doesn't exist",
-    )
+    if await statistics_service.final_equity(id) is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Given id number {id} doesn't exist",
+        )
+    return await statistics_service.sharpe_ratio(id)
 
 
 @router_statistics.get("/annualized_pct/{id}")
 async def get_annualized_pct_id(id: int, statistics_service: StatisticsServiceDep):
-    """Returns the run's annualized return %; 404 if the run does not exist or the value is 0."""
+    """Returns the run's annualized return % (0 or null are valid values); 404 if the run does not exist."""
 
-    annualized_pct = await statistics_service.annualized_pct(id)
-    if annualized_pct:
-        return annualized_pct
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Given id number {id} doesn't exist",
-    )
+    if await statistics_service.final_equity(id) is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Given id number {id} doesn't exist",
+        )
+    return await statistics_service.annualized_pct(id)
 
 
 @router_statistics.get("/maximum_drawdown/{id}")
 async def get_mdd_id(id: int, statistics_service: StatisticsServiceDep):
-    """Returns the run's maximum drawdown %; 404 if the run does not exist or the value is 0."""
+    """Returns the run's maximum drawdown % (0 or null are valid values); 404 if the run does not exist."""
 
-    mdd = await statistics_service.mdd(id)
-    if mdd:
-        return mdd
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Given id number {id} doesn't exist",
-    )
+    if await statistics_service.final_equity(id) is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Given id number {id} doesn't exist",
+        )
+    return await statistics_service.mdd(id)
 
 
 @router_statistics.get("/calmar_ratio/{id}")
 async def get_calmar_ratio_id(id: int, statistics_service: StatisticsServiceDep):
-    """Returns the run's Calmar ratio; 404 if the run does not exist or the value is 0."""
+    """Returns the run's Calmar ratio (0 or null are valid values); 404 if the run does not exist."""
 
-    calmar_ratio = await statistics_service.calmar_ratio(id)
-    if calmar_ratio:
-        return calmar_ratio
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Given id number {id} doesn't exist",
-    )
+    if await statistics_service.final_equity(id) is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Given id number {id} doesn't exist",
+        )
+    return await statistics_service.calmar_ratio(id)
 
 
 @router_statistics.get("/total_trades/{id}")
 async def get_total_trades_id(id: int, statistics_service: StatisticsServiceDep):
-    """Returns the run's number of trades; 404 if the run does not exist or the value is 0."""
+    """Returns the run's number of trades (0 or null are valid values); 404 if the run does not exist."""
 
-    total_trades = await statistics_service.total_trades(id)
-    if total_trades:
-        return total_trades
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Given id number {id} doesn't exist",
-    )
+    if await statistics_service.final_equity(id) is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Given id number {id} doesn't exist",
+        )
+    return await statistics_service.total_trades(id)
 
 
 @router_statistics.get("/winning_trades/{id}")
 async def get_winning_trades_id(id: int, statistics_service: StatisticsServiceDep):
-    """Returns the run's number of winning trades; 404 if the run does not exist or the value is 0."""
+    """Returns the run's number of winning trades (0 or null are valid values); 404 if the run does not exist."""
 
-    winning_trades = await statistics_service.winning_trades(id)
-    if winning_trades:
-        return winning_trades
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Given id number {id} doesn't exist",
-    )
+    if await statistics_service.final_equity(id) is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Given id number {id} doesn't exist",
+        )
+    return await statistics_service.winning_trades(id)
 
 
 @router_statistics.get("/losing_trades/{id}")
 async def get_losing_trades_id(id: int, statistics_service: StatisticsServiceDep):
-    """Returns the run's number of losing trades; 404 if the run does not exist or the value is 0."""
+    """Returns the run's number of losing trades (0 if none); 404 if the run does not exist."""
 
-    losing_trades = await statistics_service.losing_trades(id)
-    if losing_trades:
-        return losing_trades
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Given id number {id} doesn't exist",
-    )
+    if await statistics_service.final_equity(id) is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Given id number {id} doesn't exist",
+        )
+    return await statistics_service.losing_trades(id)
 
 
 @router_statistics.get("/win_rate/{id}")
@@ -150,28 +141,26 @@ async def get_win_rate_id(id: int, statistics_service: StatisticsServiceDep):
 
 @router_statistics.get("/profit_factor/{id}")
 async def get_profit_factor_id(id: int, statistics_service: StatisticsServiceDep):
-    """Returns the run's profit factor; 404 if the run does not exist or the value is 0."""
+    """Returns the run's profit factor (null when undefined); 404 if the run does not exist."""
 
-    profit_factor = await statistics_service.profit_factor(id)
-    if profit_factor:
-        return profit_factor
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Given id number {id} doesn't exist",
-    )
+    if await statistics_service.final_equity(id) is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Given id number {id} doesn't exist",
+        )
+    return await statistics_service.profit_factor(id)
 
 
 @router_statistics.get("/expectancy/{id}")
 async def get_expectancy_id(id: int, statistics_service: StatisticsServiceDep):
-    """Returns the run's expectancy per trade; 404 if the run does not exist or the value is 0."""
+    """Returns the run's expectancy per trade (null when undefined); 404 if the run does not exist."""
 
-    expectancy = await statistics_service.expectancy(id)
-    if expectancy:
-        return expectancy
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Given id number {id} doesn't exist",
-    )
+    if await statistics_service.final_equity(id) is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Given id number {id} doesn't exist",
+        )
+    return await statistics_service.expectancy(id)
 
 
 @router_statistics.get("/average_win/{id}")
@@ -202,15 +191,14 @@ async def get_average_loss_id(id: int, statistics_service: StatisticsServiceDep)
 
 @router_statistics.get("/payoff_ratio/{id}")
 async def get_payoff_ratio_id(id: int, statistics_service: StatisticsServiceDep):
-    """Returns the run's payoff ratio; 404 if the run does not exist or the value is 0."""
+    """Returns the run's payoff ratio (null when undefined); 404 if the run does not exist."""
 
-    payoff_ratio = await statistics_service.payoff_ratio(id)
-    if payoff_ratio:
-        return payoff_ratio
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Given id number {id} doesn't exist",
-    )
+    if await statistics_service.final_equity(id) is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail=f"Given id number {id} doesn't exist",
+        )
+    return await statistics_service.payoff_ratio(id)
 
 
 @router_statistics.get("/starting_cash/{id}")

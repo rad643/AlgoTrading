@@ -22,15 +22,9 @@ async def get_log_event_id(id: int, log_events_service: LogEventsServiceDep):
 async def get_log_events_run_number(
     backtest_run_number: int, log_events_service: LogEventsServiceDep
 ):
-    """Returns the log events of one run; 404 if the run has none."""
+    """Returns the log events of one run; empty list if the run has none."""
 
-    log_events = await log_events_service.read_run_number(backtest_run_number)
-    if log_events:
-        return log_events
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Backtest run number {backtest_run_number} doesn't exist",
-    )
+    return await log_events_service.read_run_number(backtest_run_number)
 
 
 @router_log_events.delete("/log_event_id/{id}")
@@ -50,14 +44,9 @@ async def delete_log_event(id: int, log_events_service: LogEventsServiceDep):
 async def delete_log_events(
     backtest_run_number: int, log_events_service: LogEventsServiceDep
 ):
-    """Deletes the log events of one run; 404 if the run has none."""
+    """Deletes the log events of one run; succeeds even if the run has none."""
 
-    log_events = await log_events_service.delete_run_number(backtest_run_number)
-    if log_events:
-        return {
-            "message": f"Log events with backtest run number {backtest_run_number} have been deleted"
-        }
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Backtest run number {backtest_run_number} doesn't exist",
-    )
+    await log_events_service.delete_run_number(backtest_run_number)
+    return {
+        "message": f"Log events with backtest run number {backtest_run_number} have been deleted"
+    }

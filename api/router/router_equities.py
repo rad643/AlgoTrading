@@ -22,15 +22,9 @@ async def get_equity_id(id: int, equities_service: EquitiesServiceDep):
 async def get_equities_backtest_run_number(
     backtest_run_number: int, equities_service: EquitiesServiceDep
 ):
-    """Returns the equity curve of one run; 404 if the run has none."""
+    """Returns the equity curve of one run; empty list if the run has none."""
 
-    equities = await equities_service.read_run_number(backtest_run_number)
-    if equities:
-        return equities
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Backtest run number {backtest_run_number} doesn't exist",
-    )
+    return await equities_service.read_run_number(backtest_run_number)
 
 
 @router_equities.delete("/equity_id/{id}")
@@ -50,14 +44,9 @@ async def delete_equity(id: int, equities_service: EquitiesServiceDep):
 async def delete_equities(
     backtest_run_number: int, equities_service: EquitiesServiceDep
 ):
-    """Deletes the equity curve of one run; 404 if the run has none."""
+    """Deletes the equity curve of one run; succeeds even if the run has none."""
 
-    equities = await equities_service.delete_run_number(backtest_run_number)
-    if equities:
-        return {
-            "message": f"Equities with backtest run number {backtest_run_number} have been deleted"
-        }
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Backtest run number {backtest_run_number} doesn't exist",
-    )
+    await equities_service.delete_run_number(backtest_run_number)
+    return {
+        "message": f"Equities with backtest run number {backtest_run_number} have been deleted"
+    }

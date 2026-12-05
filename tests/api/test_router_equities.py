@@ -75,10 +75,10 @@ def test_read_equities_backtest_run_number(dependency_overrides):
     assert response.json() == [equity_1.model_dump(), equity_2.model_dump()]
 
 
-def test_read_equities_bad_backtest_run_number(dependency_overrides):
+def test_read_equities_empty_backtest_run_number(dependency_overrides):
     response = client.get("/equities_backtest_run_number/2")
-    assert response.status_code == 404
-    assert response.json() == {"detail": "Backtest run number 2 doesn't exist"}
+    assert response.status_code == 200
+    assert response.json() == []
 
 
 def test_delete_equity_id(dependency_overrides):
@@ -101,7 +101,7 @@ def test_delete_equities_backtest_run_number(dependency_overrides):
     }
 
 
-def test_delete_equities_bad_backtest_run_number(dependency_overrides):
+def test_delete_equities_empty_backtest_run_number(dependency_overrides):
     response = client.delete("/equities_backtest_run_number/2")
-    assert response.status_code == 404
-    assert response.json() == {"detail": "Backtest run number 2 doesn't exist"}
+    assert response.status_code == 200
+    assert "message" in response.json()

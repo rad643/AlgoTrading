@@ -22,15 +22,9 @@ async def get_trade_id(id: int, trades_service: TradesServiceDep):
 async def get_trades_backtest_run_number(
     backtest_run_number: int, trades_service: TradesServiceDep
 ):
-    """Returns the trades of one run; 404 if the run has none."""
+    """Returns the trades of one run; empty list if the run has none."""
 
-    trades = await trades_service.read_run_number(backtest_run_number)
-    if trades:
-        return trades
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Backtest run number {backtest_run_number} doesn't exist",
-    )
+    return await trades_service.read_run_number(backtest_run_number)
 
 
 @router_trades.delete("/trade_id/{id}")
@@ -48,14 +42,9 @@ async def delete_trade(id: int, trades_service: TradesServiceDep):
 
 @router_trades.delete("/trades_backtest_run_number/{backtest_run_number}")
 async def delete_trades(backtest_run_number: int, trades_service: TradesServiceDep):
-    """Deletes the trades of one run; 404 if the run has none."""
+    """Deletes the trades of one run; succeeds even if the run has none."""
 
-    trades = await trades_service.delete_run_number(backtest_run_number)
-    if trades:
-        return {
-            "message": f"Trades with backtest run number {backtest_run_number} have been deleted"
-        }
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Backtest run number {backtest_run_number} doesn't exist",
-    )
+    await trades_service.delete_run_number(backtest_run_number)
+    return {
+        "message": f"Trades with backtest run number {backtest_run_number} have been deleted"
+    }

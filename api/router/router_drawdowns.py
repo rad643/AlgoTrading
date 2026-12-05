@@ -22,15 +22,9 @@ async def get_drawdown_id(id: int, drawdowns_service: DrawdownsServiceDep):
 async def get_drawdowns_backtest_run_number(
     backtest_run_number: int, drawdowns_service: DrawdownsServiceDep
 ):
-    """Returns the drawdown series of one run; 404 if the run has none."""
+    """Returns the drawdown series of one run; empty list if the run has none."""
 
-    drawdowns = await drawdowns_service.read_run_number(backtest_run_number)
-    if drawdowns:
-        return drawdowns
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Backtest run number {backtest_run_number} doesn't exist",
-    )
+    return await drawdowns_service.read_run_number(backtest_run_number)
 
 
 @router_drawdowns.delete("/drawdown_id/{id}")
@@ -50,14 +44,9 @@ async def delete_drawdown(id: int, drawdowns_service: DrawdownsServiceDep):
 async def delete_drawdowns(
     backtest_run_number: int, drawdowns_service: DrawdownsServiceDep
 ):
-    """Deletes the drawdown series of one run; 404 if the run has none."""
+    """Deletes the drawdown series of one run; succeeds even if the run has none."""
 
-    drawdowns = await drawdowns_service.delete_run_number(backtest_run_number)
-    if drawdowns:
-        return {
-            "message": f"Drawdowns with backtest run number {backtest_run_number} have been deleted"
-        }
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Backtest run number {backtest_run_number} doesn't exist",
-    )
+    await drawdowns_service.delete_run_number(backtest_run_number)
+    return {
+        "message": f"Drawdowns with backtest run number {backtest_run_number} have been deleted"
+    }

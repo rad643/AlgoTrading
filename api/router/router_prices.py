@@ -22,15 +22,9 @@ async def get_price_id(id: int, prices_service: PricesServiceDep):
 async def get_prices_backtest_run_number(
     backtest_run_number: int, prices_service: PricesServiceDep
 ):
-    """Returns the price series of one run; 404 if the run has none."""
+    """Returns the price series of one run; empty list if the run has none."""
 
-    prices = await prices_service.read_run_number(backtest_run_number)
-    if prices:
-        return prices
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Backtest run number {backtest_run_number} doesn't exist",
-    )
+    return await prices_service.read_run_number(backtest_run_number)
 
 
 @router_prices.delete("/price_id/{id}")
@@ -48,14 +42,9 @@ async def delete_price(id: int, prices_service: PricesServiceDep):
 
 @router_prices.delete("/prices_backtest_run_number/{backtest_run_number}")
 async def delete_prices(backtest_run_number: int, prices_service: PricesServiceDep):
-    """Deletes the price series of one run; 404 if the run has none."""
+    """Deletes the price series of one run; succeeds even if the run has none."""
 
-    prices = await prices_service.delete_run_number(backtest_run_number)
-    if prices:
-        return {
-            "message": f"Prices with backtest run number {backtest_run_number} have been deleted"
-        }
-    raise HTTPException(
-        status_code=status.HTTP_404_NOT_FOUND,
-        detail=f"Backtest run number {backtest_run_number} doesn't exist",
-    )
+    await prices_service.delete_run_number(backtest_run_number)
+    return {
+        "message": f"Prices with backtest run number {backtest_run_number} have been deleted"
+    }
