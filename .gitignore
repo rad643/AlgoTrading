@@ -13,3 +13,4 @@ CLAUDE.local.md
 legacy/
 .coverage
 formulas.txt
+.vscode/
