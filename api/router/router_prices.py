@@ -48,3 +48,10 @@ async def delete_prices(backtest_run_number: int, prices_service: PricesServiceD
     return {
         "message": f"Prices with backtest run number {backtest_run_number} have been deleted"
     }
+
+
+@router_prices.get("/prices_chart/{backtest_run_number}")
+async def get_prices_chart(backtest_run_number: int, prices_service: PricesServiceDep):
+    """Returns only the fields the price chart draws, for every row of one run; empty list if none."""
+
+    return await prices_service.read_chart(backtest_run_number)

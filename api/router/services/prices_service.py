@@ -26,6 +26,19 @@ class PricesService:
         prices = result.all()
         return prices
 
+    async def read_chart(self, backtest_run_number: int):
+        """Returns only the fields the price chart draws (day, closing_price, average) for every row of one run,
+        ordered by day; an empty list if there are none."""
+        result = await self.session.exec(
+            select(Prices.day, Prices.closing_price, Prices.average)
+            .where(Prices.run_number == backtest_run_number)
+            .order_by(col(Prices.day).asc())
+        )
+        return [
+            {"day": day, "closing_price": closing_price, "average": average}
+            for day, closing_price, average in result.all()
+        ]
+
     async def delete_id(self, id: int):
         """Deletes the price row with this database id. Returns True if it existed, False otherwise."""
         price = await self.session.get(Prices, id)

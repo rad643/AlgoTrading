@@ -32,6 +32,12 @@ price_2 = Prices(
 )
 
 
+prices_chart_rows = [
+    {"day": 1, "closing_price": 100.0, "average": None},
+    {"day": 3, "closing_price": 84.0, "average": 96.0},
+]
+
+
 class FakePricesService:
     async def read_id(self, id: int):
         if id == 1:
@@ -41,6 +47,11 @@ class FakePricesService:
     async def read_run_number(self, backtest_run_number: int):
         if backtest_run_number == 1:
             return [price_1, price_2]
+        return []
+
+    async def read_chart(self, backtest_run_number: int):
+        if backtest_run_number == 1:
+            return prices_chart_rows
         return []
 
     async def delete_id(self, id: int):
@@ -112,3 +123,15 @@ def test_delete_prices_empty_backtest_run_number(dependency_overrides):
     response = client.delete("/prices_backtest_run_number/2")
     assert response.status_code == 200
     assert "message" in response.json()
+
+
+def test_read_prices_chart(dependency_overrides):
+    response = client.get("/prices_chart/1")
+    assert response.status_code == 200
+    assert response.json() == prices_chart_rows
+
+
+def test_read_prices_chart_empty_run(dependency_overrides):
+    response = client.get("/prices_chart/2")
+    assert response.status_code == 200
+    assert response.json() == []

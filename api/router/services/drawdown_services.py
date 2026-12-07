@@ -26,6 +26,19 @@ class DrawdownsService:
         drawdowns = result.all()
         return drawdowns
 
+    async def read_chart(self, backtest_run_number: int):
+        """Returns only the fields the drawdown chart draws (day, drawdown_pct) for every row of one run,
+        ordered by day; an empty list if there are none."""
+        result = await self.session.exec(
+            select(Drawdowns.day, Drawdowns.drawdown_pct)
+            .where(Drawdowns.run_number == backtest_run_number)
+            .order_by(col(Drawdowns.day).asc())
+        )
+        return [
+            {"day": day, "drawdown_pct": drawdown_pct}
+            for day, drawdown_pct in result.all()
+        ]
+
     async def delete_id(self, id: int):
         """Deletes the drawdown row with this database id. Returns True if it existed, False otherwise."""
         drawdown = await self.session.get(Drawdowns, id)

@@ -50,3 +50,12 @@ async def delete_drawdowns(
     return {
         "message": f"Drawdowns with backtest run number {backtest_run_number} have been deleted"
     }
+
+
+@router_drawdowns.get("/drawdowns_chart/{backtest_run_number}")
+async def get_drawdowns_chart(
+    backtest_run_number: int, drawdowns_service: DrawdownsServiceDep
+):
+    """Returns only the fields the drawdown chart draws, for every row of one run; empty list if none."""
+
+    return await drawdowns_service.read_chart(backtest_run_number)

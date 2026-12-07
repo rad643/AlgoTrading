@@ -34,6 +34,12 @@ drawdown_2 = Drawdowns(
 )
 
 
+drawdowns_chart_rows = [
+    {"day": 1, "drawdown_pct": 0.0},
+    {"day": 2, "drawdown_pct": -0.5},
+]
+
+
 class FakeDrawdownsService:
     async def read_id(self, id: int):
         if id == 1:
@@ -43,6 +49,11 @@ class FakeDrawdownsService:
     async def read_run_number(self, backtest_run_number: int):
         if backtest_run_number == 1:
             return [drawdown_1, drawdown_2]
+        return []
+
+    async def read_chart(self, backtest_run_number: int):
+        if backtest_run_number == 1:
+            return drawdowns_chart_rows
         return []
 
     async def delete_id(self, id: int):
@@ -111,3 +122,15 @@ def test_delete_drawdowns_empty_backtest_run_number(dependency_overrides):
     response = client.delete("/drawdowns_backtest_run_number/2")
     assert response.status_code == 200
     assert "message" in response.json()
+
+
+def test_read_drawdowns_chart(dependency_overrides):
+    response = client.get("/drawdowns_chart/1")
+    assert response.status_code == 200
+    assert response.json() == drawdowns_chart_rows
+
+
+def test_read_drawdowns_chart_empty_run(dependency_overrides):
+    response = client.get("/drawdowns_chart/2")
+    assert response.status_code == 200
+    assert response.json() == []

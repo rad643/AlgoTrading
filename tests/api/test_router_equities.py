@@ -28,6 +28,9 @@ equity_2 = Equities(
 )
 
 
+equities_chart_rows = [{"day": 1, "equity": 10000.0}, {"day": 2, "equity": 10012.217}]
+
+
 class FakeEquitiesService:
     async def read_id(self, id: int):
         if id == 1:
@@ -37,6 +40,11 @@ class FakeEquitiesService:
     async def read_run_number(self, backtest_run_number: int):
         if backtest_run_number == 1:
             return [equity_1, equity_2]
+        return []
+
+    async def read_chart(self, backtest_run_number: int):
+        if backtest_run_number == 1:
+            return equities_chart_rows
         return []
 
     async def delete_id(self, id: int):
@@ -105,3 +113,15 @@ def test_delete_equities_empty_backtest_run_number(dependency_overrides):
     response = client.delete("/equities_backtest_run_number/2")
     assert response.status_code == 200
     assert "message" in response.json()
+
+
+def test_read_equities_chart(dependency_overrides):
+    response = client.get("/equities_chart/1")
+    assert response.status_code == 200
+    assert response.json() == equities_chart_rows
+
+
+def test_read_equities_chart_empty_run(dependency_overrides):
+    response = client.get("/equities_chart/2")
+    assert response.status_code == 200
+    assert response.json() == []

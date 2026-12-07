@@ -50,3 +50,12 @@ async def delete_equities(
     return {
         "message": f"Equities with backtest run number {backtest_run_number} have been deleted"
     }
+
+
+@router_equities.get("/equities_chart/{backtest_run_number}")
+async def get_equities_chart(
+    backtest_run_number: int, equities_service: EquitiesServiceDep
+):
+    """Returns only the fields the equity curve chart draws, for every row of one run; empty list if none."""
+
+    return await equities_service.read_chart(backtest_run_number)

@@ -240,3 +240,46 @@ async def test_delete_bad_run_number(fake_session):
     prices = PricesService(async_session)
     result = await prices.delete_run_number(2)
     assert result is False
+
+
+@pytest.mark.anyio
+async def test_read_chart(fake_session):
+    """Only day, closing_price and average come back, for one run, in day order."""
+    rows = [
+        Prices(
+            day=2,
+            date=datetime.date(2025, 3, 4),
+            run_number=1,
+            ticker="Google",
+            strategy="Mean Reversion",
+            closing_price=92.0,
+            average=96.0,
+        ),
+        Prices(
+            day=1,
+            date=datetime.date(2025, 3, 3),
+            run_number=1,
+            ticker="Google",
+            strategy="Mean Reversion",
+            closing_price=100.0,
+            average=None,
+        ),
+        Prices(
+            day=1,
+            date=datetime.date(2025, 3, 3),
+            run_number=2,
+            ticker="Apple",
+            strategy="Trend",
+            closing_price=50.0,
+            average=None,
+        ),
+    ]
+    fake_session.add_all(rows)
+    await fake_session.commit()
+
+    prices = PricesService(fake_session)
+    assert await prices.read_chart(1) == [
+        {"day": 1, "closing_price": 100.0, "average": None},
+        {"day": 2, "closing_price": 92.0, "average": 96.0},
+    ]
+    assert await prices.read_chart(3) == []

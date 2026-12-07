@@ -225,3 +225,43 @@ async def test_delete_bad_run_number(fake_session):
     equities = EquitiesService(async_session)
     result = await equities.delete_run_number(2)
     assert result is False
+
+
+@pytest.mark.anyio
+async def test_read_chart(fake_session):
+    """Only day and equity come back, for one run, in day order."""
+    rows = [
+        Equities(
+            day=2,
+            run_number=1,
+            ticker="Google",
+            strategy="Trend",
+            equity=10012.5,
+            labels="Google-Trend",
+        ),
+        Equities(
+            day=1,
+            run_number=1,
+            ticker="Google",
+            strategy="Trend",
+            equity=10000.0,
+            labels="Google-Trend",
+        ),
+        Equities(
+            day=1,
+            run_number=2,
+            ticker="Apple",
+            strategy="Trend",
+            equity=500.0,
+            labels="Apple-Trend",
+        ),
+    ]
+    fake_session.add_all(rows)
+    await fake_session.commit()
+
+    equities = EquitiesService(fake_session)
+    assert await equities.read_chart(1) == [
+        {"day": 1, "equity": 10000.0},
+        {"day": 2, "equity": 10012.5},
+    ]
+    assert await equities.read_chart(3) == []

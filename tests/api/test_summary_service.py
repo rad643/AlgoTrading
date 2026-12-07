@@ -60,7 +60,7 @@ async def test_delete_summary(fake_session):
     await async_session.commit()
 
     summary = SummaryService(async_session)
-    result = await summary.delete(1)
+    result = await summary.delete_id(1)
     assert result is True
 
 
@@ -68,5 +68,5 @@ async def test_delete_summary(fake_session):
 async def test_delete_bad_summary(fake_session):
     async_session = fake_session
     summary = SummaryService(async_session)
-    result = await summary.delete(1)
+    result = await summary.delete_id(1)
     assert result is False

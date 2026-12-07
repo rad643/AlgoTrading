@@ -268,6 +268,41 @@ tbody tr:hover {
   margin: 4px 0 8px;
 }
 
+/* uPlot charts (canvas): legend under each chart shows the hovered day's values */
+.uplot-container {
+  width: 100%;
+}
+
+.uplot-container .uplot {
+  font-family: inherit;
+  color: var(--text);
+}
+
+.uplot-container .u-legend {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.uplot-container .u-legend .u-value {
+  color: var(--text);
+}
+
+/* ▲ Buy ▼ Sell key on the Price Chart title row (the markers are drawn on the canvas) */
+.chart-marker-legend {
+  margin-left: 16px;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.chart-marker-legend .buy-marker {
+  color: var(--profit);
+  margin-right: 12px;
+}
+
+.chart-marker-legend .sell-marker {
+  color: var(--loss);
+}
+
 /* Performance Statistics: right-hand column, same card look as the params panel */
 .performance-statistics-panel {
   order: 1;

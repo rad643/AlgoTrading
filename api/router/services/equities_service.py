@@ -26,6 +26,16 @@ class EquitiesService:
         equities = result.all()
         return equities
 
+    async def read_chart(self, backtest_run_number: int):
+        """Returns only the fields the equity curve chart draws (day, equity) for every row of one run,
+        ordered by day; an empty list if there are none."""
+        result = await self.session.exec(
+            select(Equities.day, Equities.equity)
+            .where(Equities.run_number == backtest_run_number)
+            .order_by(col(Equities.day).asc())
+        )
+        return [{"day": day, "equity": equity} for day, equity in result.all()]
+
     async def delete_id(self, id: int):
         """Deletes the equity row with this database id. Returns True if it existed, False otherwise."""
         equity = await self.session.get(Equities, id)

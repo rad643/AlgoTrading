@@ -40,7 +40,7 @@ class FakeSummaryService:
             )
         return None
 
-    async def delete(self, id: int):
+    async def delete_id(self, id: int):
         return id == 1
 
 

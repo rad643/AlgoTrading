@@ -112,7 +112,7 @@ export default function Dashboard() {
 
 		async function fetchEquities(summaryRow) {
 
-			const url = `${API_URL}/equities_backtest_run_number/${summaryRow.id}`
+			const url = `${API_URL}/equities_chart/${summaryRow.id}`
 
 			try{
 
@@ -134,7 +134,7 @@ export default function Dashboard() {
 
 		async function fetchDrawdowns(summaryRow) {
 
-			const url = `${API_URL}/drawdowns_backtest_run_number/${summaryRow.id}`
+			const url = `${API_URL}/drawdowns_chart/${summaryRow.id}`
 
 			try{
 
@@ -156,7 +156,7 @@ export default function Dashboard() {
 
 		async function fetchPrices(summaryRow) {
 
-			const url = `${API_URL}/prices_backtest_run_number/${summaryRow.id}`
+			const url = `${API_URL}/prices_chart/${summaryRow.id}`
 
 			try{
 
@@ -626,14 +626,27 @@ export default function Dashboard() {
 
 		useEffect( () => { fetchSummaries() } , [] );
 
-		function clearSummaryRows() { 
-			
-			setSummaries( [] )
-			setLogEvents( [] )
-			setTrades( [] )
-			setEquities( [] )
-			setDrawdowns( [] )
-			setPrices( [] )
+		async function clearSummaryRows() {
+
+			const summariesUrl = `${API_URL}/summaries`
+
+			try{
+
+				const response = await fetch(summariesUrl, { method: "DELETE" });  // wipes every run in the database
+				if(response.status >= 400){
+					throw new Error(`Response status: ${response.status}`);
+				}
+
+				setSummaries( [] )
+				setLogEvents( [] )
+				setTrades( [] )
+				setEquities( [] )
+				setDrawdowns( [] )
+				setPrices( [] )
+
+			} catch (error) {
+					setError(error)
+			}
 
 		};
 

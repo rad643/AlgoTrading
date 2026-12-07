@@ -1,98 +1,104 @@
-import { CartesianGrid, Line, LineChart, ReferenceDot, XAxis, YAxis, Tooltip, Legend } from 'recharts';
+import { memo, useMemo } from 'react';
+import UPlotChart from './UPlotChart';
+import { darkAxis } from './chartAxis';
 
-// colours mirror the tokens in index.css (--border, --text-muted, --accent, --profit, --loss, --surface)
-const BORDER = "#2a2f3a";
-const MUTED = "#8b93a3";
+// colours mirror the tokens in index.css (--accent, --profit, --loss)
 const ACCENT = "#3b82f6";
 const AVERAGE = "#f59e0b";
 const PROFIT = "#22c55e";
 const LOSS = "#ef4444";
-const SURFACE = "#161a23";
 
-// marker shapes: ▲ for a buy, ▼ for a sell, centred on the point
-function BuyMarker( {cx, cy} ) {
-	return <path d={`M ${cx} ${cy - 6} L ${cx + 6} ${cy + 5} L ${cx - 6} ${cy + 5} Z`} fill={PROFIT} />
+const formatPrice = (u, value) => value == null ? "—" : value.toFixed(2)
+
+// ▲ for a buy (pointing up) or ▼ for a sell (pointing down), centred on (x, y) in canvas pixels
+function drawTriangle(ctx, x, y, size, pointsUp, colour) {
+	const tip = pointsUp ? -size : size
+	ctx.beginPath()
+	ctx.moveTo(x, y + tip)
+	ctx.lineTo(x + size, y - tip * 0.85)
+	ctx.lineTo(x - size, y - tip * 0.85)
+	ctx.closePath()
+	ctx.fillStyle = colour
+	ctx.fill()
 }
 
-function SellMarker( {cx, cy} ) {
-	return <path d={`M ${cx} ${cy + 6} L ${cx + 6} ${cy - 5} L ${cx - 6} ${cy - 5} Z`} fill={LOSS} />
+// one ▲ per trade entry and one ▼ per trade exit, at the executed price, drawn on top of the lines
+function drawTradeMarkers(u, trades) {
+	const ctx = u.ctx
+	const size = 6 * pixelRatio()
+	ctx.save()
+	ctx.beginPath()
+	ctx.rect(u.bbox.left, u.bbox.top, u.bbox.width, u.bbox.height)   // stay inside the plot area
+	ctx.clip()
+	for (const trade of trades) {
+		drawTriangle(ctx, u.valToPos(trade.entry_day, "x", true), u.valToPos(trade.entry_price, "y", true), size, true, PROFIT)
+		if (trade.exit_day != null && trade.exit_price != null) {
+			drawTriangle(ctx, u.valToPos(trade.exit_day, "x", true), u.valToPos(trade.exit_price, "y", true), size, false, LOSS)
+		}
+	}
+	ctx.restore()
+}
+
+// uPlot draws at the screen's pixel density, so marker sizes are scaled the same way
+function pixelRatio() {
+	return typeof window !== "undefined" ? window.devicePixelRatio || 1 : 1
 }
 
 function Prices( {prices, trades} ) {
 
-	const style={ width: '100%', aspectRatio: 3.5 }
-	const tick={ fill: MUTED, fontSize: 12 }
+	// uPlot wants columns: [days, closes, averages] — every point is kept
+	const data = useMemo( () => [
+		prices.map( (row) => row.day ),
+		prices.map( (row) => row.closing_price ),
+		prices.map( (row) => row.average ),
+	], [prices] )
+
+	const options = useMemo( () => {
+		// make sure the trade markers fit, since they are at executed prices, not closing prices
+		const tradePrices = trades.flatMap( (trade) => [trade.entry_price, trade.exit_price] ).filter( (p) => p != null )
+
+		return {
+			scales: {
+				x: { time: false },
+				y: {
+					range: (u, dataMin, dataMax) => {
+						const low = Math.min(dataMin, ...tradePrices)
+						const high = Math.max(dataMax, ...tradePrices)
+						const pad = (high - low) * 0.05 || 1
+						return [low - pad, high + pad]
+					},
+				},
+			},
+			series: [
+				{ label: "Day", value: (u, day) => day == null ? "—" : `Day ${day}` },
+				{ label: "Close", stroke: ACCENT, width: 2, points: { show: false }, value: formatPrice },
+				{ label: "Running average", stroke: AVERAGE, width: 2, points: { show: false }, value: formatPrice },
+			],
+			axes: [
+				darkAxis("Trading day"),
+				darkAxis("Price ($)", (value) => Math.round(value).toLocaleString()),
+			],
+			hooks: { draw: [ (u) => drawTradeMarkers(u, trades) ] },
+		}
+	}, [trades] )
 
 	return(
 			<>
 				<div className="price_chart">
-					<h1>Price Chart</h1>
+					<h1>
+						Price Chart
+						<span className="chart-marker-legend">
+							<span className="buy-marker">▲ Buy</span>
+							<span className="sell-marker">▼ Sell</span>
+						</span>
+					</h1>
 
-					<LineChart style={style}
-										 responsive={true}
-										 data={prices}
-										 margin={ { top: 8, right: 16, bottom: 24, left: 16 } }>
-
-						<CartesianGrid stroke={BORDER} strokeDasharray="3 3" vertical={false}/>
-						<Line dataKey="closing_price"
-									type="monotone"
-									strokeWidth={2}
-									stroke={ACCENT}
-									dot={false}
-									name='Close'/>
-						<Line dataKey="average"
-									type="monotone"
-									strokeWidth={2}
-									stroke={AVERAGE}
-									dot={false}
-									name='Running average'/>
-						{/* legend-only entries for the markers: these keys exist on no row, so nothing is drawn */}
-						<Line dataKey="buy_signal" stroke={PROFIT} legendType="triangle" name='Buy' />
-						<Line dataKey="sell_signal" stroke={LOSS} legendType="triangle" name='Sell' />
-						<XAxis dataKey="day"
-									 tick={tick}
-									 stroke={BORDER}
-									 minTickGap={24}
-									 label={ { value: "Trading day", position: "insideBottom", offset: -16, fill: MUTED } }/>
-						<YAxis
-									 domain={ ['dataMin', 'dataMax'] }
-									 width={72}
-									 tick={tick}
-									 stroke={BORDER}
-									 tickFormatter={ (v) => Math.round(v).toLocaleString() }
-									 label={ { value: 'Price ($)', position: 'insideLeft', angle: -90, fill: MUTED } }/>
-						<Tooltip contentStyle={ { background: SURFACE, border: `1px solid ${BORDER}`, borderRadius: 6 } }
-										 labelFormatter={ (day) => `Day ${day}` }
-										 formatter={ (value) => value.toFixed(2) }/>
-						{/* one ▲ per trade entry and one ▼ per trade exit, at the executed price */}
-						{
-							trades.map( (trade) => (
-								<ReferenceDot key={`buy-${trade.id}`}
-															x={trade.entry_day}
-															y={trade.entry_price}
-															ifOverflow="extendDomain"
-															shape={BuyMarker}/>
-							))
-						}
-						{
-							trades.map( (trade) => (
-								<ReferenceDot key={`sell-${trade.id}`}
-															x={trade.exit_day}
-															y={trade.exit_price}
-															ifOverflow="extendDomain"
-															shape={SellMarker}/>
-							))
-						}
-						{/* lifted out of the plot, up onto the title's row, just right of "Price Chart" */}
-						<Legend position="insideTopLeft"
-										iconSize={10}
-										wrapperStyle={ { top: -29, left: 120, width: "auto", fontSize: 13 } }/>
-
-					</LineChart>
+					<UPlotChart options={options} data={data} aspectRatio={3.5}/>
 
 				</div>
 			</>
 	)
 }
 
-export default Prices
+// memo: only redraw when this chart's own data changes, not on every dashboard update
+export default memo(Prices)

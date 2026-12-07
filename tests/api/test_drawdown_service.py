@@ -264,3 +264,52 @@ async def test_delete_bad_run_number(fake_session):
     drawdowns = DrawdownsService(async_session)
     result = await drawdowns.delete_run_number(2)
     assert result is False
+
+
+@pytest.mark.anyio
+async def test_read_chart(fake_session):
+    """Only day and drawdown_pct come back, for one run, in day order."""
+    rows = [
+        Drawdowns(
+            day=2,
+            run_number=1,
+            ticker="Google",
+            strategy="Trend",
+            equity=9950.0,
+            peak_so_far=10000.0,
+            drawdown=-50.0,
+            drawdown_pct=-0.5,
+            labels="Google-Trend",
+        ),
+        Drawdowns(
+            day=1,
+            run_number=1,
+            ticker="Google",
+            strategy="Trend",
+            equity=10000.0,
+            peak_so_far=10000.0,
+            drawdown=0.0,
+            drawdown_pct=0.0,
+            labels="Google-Trend",
+        ),
+        Drawdowns(
+            day=1,
+            run_number=2,
+            ticker="Apple",
+            strategy="Trend",
+            equity=500.0,
+            peak_so_far=500.0,
+            drawdown=0.0,
+            drawdown_pct=0.0,
+            labels="Apple-Trend",
+        ),
+    ]
+    fake_session.add_all(rows)
+    await fake_session.commit()
+
+    drawdowns = DrawdownsService(fake_session)
+    assert await drawdowns.read_chart(1) == [
+        {"day": 1, "drawdown_pct": 0.0},
+        {"day": 2, "drawdown_pct": -0.5},
+    ]
+    assert await drawdowns.read_chart(3) == []
