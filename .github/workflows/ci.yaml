@@ -17,6 +17,8 @@ jobs:
       POSTGRES_SERVER: localhost
       POSTGRES_PORT: 5432
       POSTGRES_DB: test
+      BACKTESTER_PASSWORD: test
+      BACKTESTER_USER: test
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7

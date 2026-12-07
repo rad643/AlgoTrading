@@ -9,6 +9,8 @@ class Settings(BaseSettings):
     POSTGRES_SERVER: str
     POSTGRES_PORT: int
     POSTGRES_DB: str
+    BACKTESTER_PASSWORD: str | None = None
+    BACKTESTER_USER: str | None = None
     CORS_ORIGINS: list[str] = ["http://localhost:5173"]
 
     model_config = SettingsConfigDict(

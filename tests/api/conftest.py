@@ -4,6 +4,14 @@ from sqlalchemy.pool import StaticPool
 from sqlmodel import SQLModel
 from sqlmodel.ext.asyncio.session import AsyncSession
 
+from api.config import settings
+
+
+@pytest.fixture(autouse=True)
+def skip_login(monkeypatch):
+    """Turns off the Basic Auth check for every API test."""
+    monkeypatch.setattr(settings, "BACKTESTER_PASSWORD", None)
+
 
 @pytest.fixture
 async def fake_session():
