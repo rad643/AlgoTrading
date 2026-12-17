@@ -6,7 +6,8 @@ on:
       - main
 
 jobs:
-  build-and-test:
+
+  backend:
     name: Lint, type-check & test (Python 3.13)
     runs-on: ubuntu-latest
     env:
@@ -32,3 +33,21 @@ jobs:
           ruff format --check . --exclude=.venv
           mypy . --exclude=.venv
           pytest -v --cov=main --cov=engine --cov=strategies --cov=data_loading --cov=metrics --cov=api tests/
+  
+  frontend:
+    name: Lint & test dashboard
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@v7 # copies the files into Github's machine
+      - uses: actions/setup-node@v6 # installs Node 24, the same version as the Dockerfile
+        with:
+          node-version: 24
+      # npm ci - installs the dependencies from package-lock.json
+      # npx vitest run - runs all the dashboard's tests once
+      - run: |
+          npm ci 
+          npm run lint
+          npx vitest run

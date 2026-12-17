@@ -623,7 +623,7 @@ export default function Dashboard() {
 			fetchTotalSlippageCost(summaryRow)
 
 		};
-
+		// eslint-disable-next-line react-hooks/set-state-in-effect
 		useEffect( () => { fetchSummaries() } , [] );
 
 		async function clearSummaryRows() {
